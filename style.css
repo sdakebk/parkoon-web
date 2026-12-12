@@ -1,11 +1,54 @@
-:root{color-scheme:light dark;--fg:#19322b;--muted:#4a5f58;--bg:#f7faf8;--link:#075c44;--rule:#d5e2dc}
-@media (prefers-color-scheme:dark){:root{--fg:#e3eee9;--muted:#a9bcb5;--bg:#0f1a17;--link:#7fe0bf;--rule:#26372f}}
+/* Parkoon brand tokens, from sdakebk/asp tools/design-system/generated/tokens.css and App/Assets.xcassets. */
+@font-face{font-family:"Inter";src:url("/assets/fonts/Inter.woff2") format("woff2-variations"),url("/assets/fonts/Inter.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+:root{
+  color-scheme:dark;
+  --surface-canvas:#0A0B0D;   /* surface_canvas, color-neutral-010 */
+  --surface-sheet:#121315;    /* surface_sheet, color-neutral-030 */
+  --surface-card:#1A1C1F;     /* surface_card, color-neutral-050 */
+  --border-default:#25282C;   /* border_default, color-neutral-070 */
+  --text-primary:#F4F5F6;     /* text_primary, color-neutral-170 */
+  --text-secondary:#B7BCC2;   /* text_secondary, color-neutral-150 */
+  --text-tertiary:#8A9097;    /* text_tertiary, color-neutral-130 */
+  --brand-mint:#3ACF8F;       /* ParkoonLaunchMint, app icon background */
+  --accent:#4DFF7C;           /* parking_current_long, color-mint-100 */
+  --amber:#D9BC8A;            /* parking_current_short, color-amber-100 */
+  --radius-card:18px;--radius-pill:9999px;
+  --font:-apple-system,BlinkMacSystemFont,"Inter",system-ui,sans-serif;
+}
 *{box-sizing:border-box}
-body{max-width:46rem;margin:0 auto;padding:2.5rem 1.25rem 4rem;font:18px/1.6 -apple-system,system-ui,sans-serif;color:var(--fg);background:var(--bg)}
-h1,h2{line-height:1.2}h1{margin:.5rem 0 .25rem}h2{margin-top:2rem;font-size:1.2rem}
-a{color:var(--link)}
-nav{display:flex;gap:1rem;flex-wrap:wrap;padding-bottom:1rem;border-bottom:1px solid var(--rule)}
-nav a.home{font-weight:600;text-decoration:none;margin-right:auto}
-.updated{color:var(--muted);margin-top:0}
-ul{padding-left:1.25rem}li{margin:.35rem 0}
-footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--rule);color:var(--muted);font-size:.9rem}
+html{background:var(--surface-canvas)}
+body{max-width:46rem;margin:0 auto;padding:1.25rem 1.25rem 4rem;font:500 17px/1.6 var(--font);color:var(--text-secondary);background:var(--surface-canvas);-webkit-font-smoothing:antialiased}
+h1,h2,strong{color:var(--text-primary)}
+h1{font-size:2rem;font-weight:700;letter-spacing:-.02em;line-height:1.15;margin:2rem 0 .25rem}
+h2{font-size:1.15rem;font-weight:700;letter-spacing:-.01em;line-height:1.25;margin:2.25rem 0 .5rem}
+a{color:var(--accent);text-underline-offset:.15em}
+a:hover{color:var(--text-primary)}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+ul{padding-left:1.25rem}li{margin:.35rem 0}li::marker{color:var(--brand-mint)}
+
+/* Header: mark in a mint circle, as on the app's terms card and menu */
+.site-header{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;padding:.5rem 0 1rem;border-bottom:1px solid var(--border-default)}
+.brand{display:flex;align-items:center;gap:.6rem;margin-right:auto;color:var(--text-primary);font-weight:800;font-size:1.25rem;letter-spacing:-.02em;text-decoration:none}
+.brand:hover{color:var(--text-primary)}
+.mark{width:40px;height:40px;border-radius:50%;background:var(--brand-mint);display:grid;place-items:center;flex:none}
+.mark img{width:30px;height:auto;display:block}
+.site-header nav{display:flex;gap:.25rem;flex-wrap:wrap}
+.site-header nav a{color:var(--text-secondary);text-decoration:none;font-weight:600;font-size:.95rem;padding:.4rem .75rem;border-radius:var(--radius-pill);min-height:44px;display:inline-flex;align-items:center}
+.site-header nav a:hover{color:var(--text-primary);background:var(--surface-card)}
+.site-header nav a[aria-current="page"]{color:var(--surface-canvas);background:var(--accent)}
+
+.updated{display:inline-block;margin:.25rem 0 0;padding:.15rem .7rem;border-radius:var(--radius-pill);background:var(--surface-card);color:var(--text-tertiary);font-size:.85rem;font-weight:600}
+
+/* Home */
+.hero{text-align:center;padding:3rem 0 1rem}
+.hero .icon{width:128px;height:128px;border-radius:28px;display:block;margin:0 auto 1.25rem}
+.hero h1{font-size:2.6rem;margin-top:0}
+.hero p{font-size:1.15rem;max-width:32rem;margin:.5rem auto 0}
+.cards{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(18rem,1fr));gap:.75rem;margin-top:2.5rem}
+.cards li{margin:0}
+.cards a{display:block;height:100%;padding:1rem 1.1rem;border-radius:var(--radius-card);background:var(--surface-card);border:1px solid var(--border-default);text-decoration:none;color:var(--text-secondary);font-size:.95rem}
+.cards a strong{display:block;font-size:1.05rem;margin-bottom:.15rem}
+.cards a:hover{border-color:var(--brand-mint)}
+
+footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--border-default);color:var(--text-tertiary);font-size:.85rem}
+@media (max-width:30rem){.site-header nav{width:100%;justify-content:space-between}.site-header nav a{padding:.4rem .55rem;font-size:.9rem}h1{font-size:1.75rem}.hero h1{font-size:2.2rem}}
