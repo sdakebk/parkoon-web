@@ -1,1 +1,15 @@
 # parkoon-web
+
+Static site for Parkoon, served by GitHub Pages at https://parkoon.deltarama.com.
+
+| URL | File | Used for |
+| --- | --- | --- |
+| `/` | `index.html` | Home |
+| `/privacy` | `privacy.html` | App Store Connect Privacy Policy URL |
+| `/terms` | `terms.html` | Terms of Use (in-app and optional App Store link) |
+| `/credits` | `credits.html` | Data attribution |
+| `/support` | `support.html` | App Store Connect Support URL |
+
+GitHub Pages serves `/privacy` from `privacy.html`, so the extensionless URLs work without extra config. `CNAME` sets the custom domain; DNS at Porkbun has a CNAME record for `parkoon` pointing to `sdakebk.github.io`.
+
+Keep these pages in step with the app's bundled copies in `sdakebk/asp` (`App/Resources/Legal/*.json` and `docs/legal/*.html`). No analytics or scripts, so the App Store privacy answer "Data Not Collected" stays true.
