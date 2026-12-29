@@ -9,7 +9,7 @@
   --text-primary:#F4F5F6;     /* text_primary */
   --text-secondary:#B7BCC2;   /* text_secondary */
   --text-tertiary:#8A9097;    /* text_tertiary */
-  --brand-mint:#3ACF8F;       /* ParkoonLaunchMint, app icon background */
+  --brand-mint:#3ACF8F;       /* ParkoonLaunchMint, brand mint (badges, bullets) */
   --accent:#4DFF7C;           /* parking_current_long: 1+ day */
   --amber:#D9BC8A;            /* parking_current_short: under 1 day */
   --no-parking:#5A6068;       /* parking_deadline_noParking */
